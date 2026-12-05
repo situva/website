@@ -1,0 +1,61 @@
+---
+import ThemeToggle from '../components/ThemeToggle.astro';
+import Mark from '../assets/mark.svg';
+import favicon from '../assets/mark.svg?url';
+import { homePath, privacyPath, github, email } from '../site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <title>{title ? `${title} | Situva` : 'Situva'}</title>
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('situva-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch { /* Use the system theme if storage is unavailable. */ }
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="shell flex items-center justify-between">
+        <a href={homePath} class="brand inline-flex items-center gap-2.5" aria-label="Situva home">
+          <Mark class="brand-mark" aria-hidden="true" />Situva
+        </a>
+        <nav class="primary-nav flex items-center" aria-label="Primary">
+          <a href={github} class="nav-link">GitHub</a>
+          <a href={`mailto:${email}`} class="nav-link">Contact</a>
+          <ThemeToggle />
+        </nav>
+      </div>
+    </header>
+    <main id="content" class="shell flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="shell">
+      <div class="footer-inner flex flex-wrap items-center justify-between gap-5">
+        <div class="flex items-center gap-3">
+          <Mark class="footer-mark" aria-hidden="true" />
+          <span>© {new Date().getUTCFullYear()} Michael Kaplan</span>
+        </div>
+        <a class="nav-link" href={privacyPath} aria-current={Astro.url.pathname === privacyPath ? 'page' : undefined}>Privacy policy</a>
+      </div>
+    </footer>
+  </body>
+</html>

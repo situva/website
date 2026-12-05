@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import fold from '../assets/fold.webp';
+import { description, labs } from '../site';
+---
+
+<Layout description={description}>
+  <section class="hero" aria-labelledby="situva-heading">
+    <img class="hero-art" src={fold.src} width={fold.width} height={fold.height} alt="" fetchpriority="high" />
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="accent-line" aria-hidden="true"></div>
+      <h1 id="situva-heading">Situva</h1>
+      <p>{description}</p>
+    </div>
+  </section>
+  <section class="labs-panel" aria-labelledby="labs-heading">
+    <div class="labs-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="m24 7 17 9-17 9-17-9Z" fill="#b9a2ff" fill-opacity=".26"/>
+        <path d="m8 23 16 8.5L40 23M8 30l16 8.5L40 30"/>
+      </svg>
+    </div>
+    <div class="labs-copy">
+      <h2 id="labs-heading">Situva Labs</h2>
+      <p>Our engineering and experimentation initiative.</p>
+    </div>
+    <a href={labs} class="labs-link inline-flex items-center justify-center">Visit Situva Labs</a>
+  </section>
+</Layout>
