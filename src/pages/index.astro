@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import { description, labs } from "../site";
+---
+
+<Layout description={description}>
+    <section aria-labelledby="situva-heading"
+        class="grid grid-cols-[1fr_clamp(5rem,22vw,8rem)] content-center gap-x-4 py-12
+               sm:grid-cols-[minmax(0,1fr)_clamp(9rem,24vw,18rem)] sm:gap-x-8 sm:py-[clamp(2.5rem,6vh,4rem)]">
+        <h1 id="situva-heading" class="col-start-1 row-start-1 self-center text-[clamp(3rem,7vw,5rem)]
+                                      leading-none font-semibold tracking-[-.055em] sm:self-end">
+            Situva
+        </h1>
+        <p class="col-span-full row-start-2 mt-3 max-w-prose self-start text-lg/[1.55] sm:col-span-1 sm:mt-4">{description}</p>
+        <span class="col-start-2 row-start-1 aspect-square bg-movement bg-contain bg-center bg-no-repeat sm:row-span-2" aria-hidden="true"></span>
+    </section>
+
+    <section aria-labelledby="labs-heading"
+        class="mb-12 flex flex-col items-start justify-between gap-6 border-t border-line py-[clamp(2rem,3.5vw,3rem)] sm:flex-row sm:items-center">
+        <div>
+            <h2 id="labs-heading" class="text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.15] font-semibold tracking-[-.035em]">Situva Labs</h2>
+            <p class="mt-2 text-[1.0625rem] text-muted">Our engineering and experimentation initiative.</p>
+        </div>
+        <a href={labs} class="inline-flex min-h-11 flex-none items-center gap-3 rounded-brand bg-signal px-4 py-[.65rem]
+                              text-[.9375rem] font-semibold text-on-accent underline-offset-[.2em] hover:underline">
+            Visit Situva Labs
+            <Icon name="external-link" />
+        </a>
+    </section>
+</Layout>

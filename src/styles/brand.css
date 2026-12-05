@@ -1,0 +1,41 @@
+/* Situva brand kit v1.0 — import once in global CSS. */
+:root {
+  color-scheme: light;
+  --brand-signal: #F5C518;
+  --brand-carbon: #171717;
+  --brand-paper: #F7F6F2;
+  --brand-concrete: #858580;
+  --brand-font: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --brand-bg: var(--brand-paper);
+  --brand-mark: url("/brand/situva-mark-light.svg");
+  --brand-ink: var(--brand-carbon);
+  --brand-muted: #656560;
+  --brand-border: #D8D7D2;
+  --brand-surface: #EFEEE9;
+  --brand-focus: var(--brand-carbon);
+  --brand-on-accent: var(--brand-carbon);
+  --brand-radius: 4px;
+  --brand-content-width: 70rem;
+}
+:root[data-theme="dark"], :root.dark {
+  color-scheme: dark;
+  --brand-bg: var(--brand-carbon);
+  --brand-mark: url("/brand/situva-mark-dark.svg");
+  --brand-ink: var(--brand-paper);
+  --brand-muted: #B1B1AA;
+  --brand-border: #41413E;
+  --brand-surface: #222221;
+  --brand-focus: var(--brand-signal);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]):not(.light):not(.dark) {
+    color-scheme: dark;
+    --brand-bg: var(--brand-carbon);
+    --brand-mark: url("/brand/situva-mark-dark.svg");
+    --brand-ink: var(--brand-paper);
+    --brand-muted: #B1B1AA;
+    --brand-border: #41413E;
+    --brand-surface: #222221;
+    --brand-focus: var(--brand-signal);
+  }
+}

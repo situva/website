@@ -1,0 +1,116 @@
+---
+import Brand from '../components/Brand.astro';
+import Icon from '../components/Icon.astro';
+import { brandPath, contactPath, legalPath, privacyPath, github } from '../site';
+import '@fontsource-variable/space-grotesk';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} | Situva` : 'Situva';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const footerLinks = [
+  { href: contactPath, label: 'Contact' },
+  { href: legalPath, label: 'Legal' },
+  { href: privacyPath, label: 'Privacy' },
+];
+---
+
+<!doctype html>
+<html lang="en" class="bg-page px-[clamp(1.5rem,4vw,3rem)]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <link rel="icon" href={`${brandPath}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${brandPath}favicon-180.png`} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Situva" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(`${brandPath}situva-avatar-dark-512.png`, Astro.site)} />
+    <meta property="og:image:alt" content="Situva Movement mark" />
+    <script is:inline>
+      (() => {
+        const key = 'situva-theme';
+        const root = document.documentElement;
+        function apply(theme) {
+          if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+          else delete root.dataset.theme;
+        }
+        function restore() {
+          try { apply(localStorage.getItem(key)); } catch { /* Use the system preference. */ }
+        }
+        restore();
+        document.addEventListener('DOMContentLoaded', () => {
+          const select = document.getElementById('color-theme');
+          select.value = root.dataset.theme || 'system';
+          select.parentElement.hidden = false;
+          select.addEventListener('change', () => {
+            apply(select.value);
+            try {
+              if (select.value === 'system') localStorage.removeItem(key);
+              else localStorage.setItem(key, select.value);
+            } catch { /* The choice still applies on this page. */ }
+          });
+          window.addEventListener('storage', (event) => {
+            if (event.key === key || event.key === null) {
+              restore();
+              select.value = root.dataset.theme || 'system';
+            }
+          });
+        });
+      })();
+    </script>
+  </head>
+  <body class="mx-auto flex min-h-svh max-w-brand flex-col bg-page font-sans leading-[1.55] text-ink
+               selection:bg-signal selection:text-on-accent
+               **:focus-visible:outline-2 **:focus-visible:outline-offset-4 **:focus-visible:outline-focus">
+    <a class="absolute top-2 z-10 -translate-y-[180%] bg-page px-3 py-2 focus:translate-y-0" href="#content">Skip to content</a>
+    <header class="flex items-center justify-between gap-2 border-b border-line py-[clamp(1rem,2vw,1.5rem)] min-[23rem]:gap-4">
+      <Brand />
+      <div class="flex items-center gap-1 min-[29rem]:gap-[clamp(.75rem,2.5vw,2rem)]">
+        <a href={github} aria-label="Situva on GitHub"
+           class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-[.9375rem] font-medium
+                  underline-offset-[.2em] hover:underline">
+          <Icon name="github" size={18} />
+          <span class="hidden min-[29rem]:inline">GitHub</span>
+        </a>
+        <label class="relative" hidden>
+          <span class="sr-only">Color theme</span>
+          <Icon name="theme" size={17} class="pointer-events-none absolute top-1/2 left-[.65rem] hidden -translate-y-1/2 min-[23rem]:block" />
+          <select id="color-theme"
+                  class="min-h-11 cursor-pointer appearance-none rounded-brand border border-muted bg-page pr-[1.4rem] pl-2
+                         text-sm/[1.55] text-ink hover:bg-surface min-[23rem]:pr-7 min-[23rem]:pl-[2.1rem]">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+          <Icon name="chevron-down" size={12} class="pointer-events-none absolute top-1/2 right-[.6rem] -translate-y-1/2" />
+        </label>
+      </div>
+    </header>
+    <main id="content" class="flex-1" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-line py-4 text-sm/[1.55] text-muted">
+      <span>© 2026 Michael Kaplan / Situva</span>
+      <nav class="flex flex-wrap items-center gap-x-5" aria-label="Footer">
+        {footerLinks.map(({ href, label }) => (
+          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}
+             class="inline-flex min-h-11 items-center underline-offset-[.2em] hover:underline aria-[current=page]:underline">
+            {label}
+          </a>
+        ))}
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+---
+import Document from "../layouts/Document.astro";
+import { contactPath } from "../site";
+---
+
+<Document
+    title="Legal information"
+    description="Operator, trade registration and contact details for Situva."
+>
+    <p>
+        Our operator is an individual entrepreneur based in Prague, Czech Republic.
+    </p>
+    <dl class="mt-6 space-y-6 [&_dt]:text-[.9375rem] [&_dt]:text-muted [&_dd]:mt-1">
+        <div>
+            <dt>Business identification number (IČO)</dt>
+            <dd>08850135</dd>
+        </div>
+        <div>
+            <dt>Registration</dt>
+            <dd>Czech Trade Licensing Register</dd>
+        </div>
+        <div>
+            <dt>Contact</dt>
+            <dd>
+                <a href={contactPath}>Contact details</a>
+            </dd>
+        </div>
+    </dl>
+</Document>

@@ -1,0 +1,15 @@
+---
+import { brandPath } from '../site';
+
+interface Props {
+  name: 'github' | 'theme' | 'chevron-down' | 'external-link';
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 16, class: className } = Astro.props;
+---
+
+<svg width={size} height={size} class={className} aria-hidden="true" focusable="false">
+  <use href={`${brandPath}icons.svg#${name}`} />
+</svg>

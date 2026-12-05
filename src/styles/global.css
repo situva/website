@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+@import './brand.css';
+
+@theme inline {
+  --font-sans: var(--brand-font);
+  --color-signal: var(--brand-signal);
+  --color-carbon: var(--brand-carbon);
+  --color-paper: var(--brand-paper);
+  --color-concrete: var(--brand-concrete);
+  --color-page: var(--brand-bg);
+  --color-ink: var(--brand-ink);
+  --color-muted: var(--brand-muted);
+  --color-line: var(--brand-border);
+  --color-surface: var(--brand-surface);
+  --color-focus: var(--brand-focus);
+  --color-on-accent: var(--brand-on-accent);
+  --container-brand: var(--brand-content-width);
+  --background-image-movement: var(--brand-mark);
+  --radius-brand: var(--brand-radius);
+}

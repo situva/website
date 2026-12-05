@@ -1,0 +1,18 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <article class="max-w-prose py-[clamp(3rem,6vw,5rem)] [&>p]:mt-3 [&_a]:underline [&_a]:underline-offset-[.2em]
+                  [&>h2]:mt-8 [&>h2]:text-2xl [&>h2]:leading-[1.15] [&>h2]:font-semibold [&>h2]:tracking-[-.035em]">
+    <h1 class="text-[clamp(2.5rem,5vw,3.5rem)] leading-[1.05] font-semibold tracking-[-.045em] text-balance">{title}</h1>
+    <slot />
+  </article>
+</Layout>

@@ -1,0 +1,11 @@
+---
+import Document from "../layouts/Document.astro";
+import { email } from "../site";
+---
+
+<Document title="Contact us" description="How to contact Situva for general enquiries and privacy requests.">
+    <p>
+        For general enquiries or privacy requests, email us at{" "}
+        <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+</Document>
